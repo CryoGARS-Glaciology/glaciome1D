@@ -1,0 +1,26 @@
+# Environment for running glaciome1D on a Mac (Apple silicon or Intel).
+#
+# Create it with:
+#   micromamba create -n glaciome_env -c conda-forge --file glaciome_requirements-Mac.txt
+#
+# glaciome_requirements.txt is an export from a Linux computer. It pins Linux-only
+# packages and builds, so it can't be solved on macOS. This file lists only the packages
+# that the model and figure scripts use directly, at the same versions as the original,
+# and lets micromamba choose the Mac builds and the supporting libraries.
+
+python=3.11
+
+# Imported by glaciome1D.py and run_glaciome1D.py
+numpy=1.26.4
+# Keep scipy below 1.14: glaciome1D imports trapz and cumtrapz, which 1.14 removed.
+scipy=1.13.1
+matplotlib=3.9.2
+
+# Colormaps
+cmasher=1.8.0
+
+# Editor used in the original environment (the scripts are split into #%% cells).
+# Delete this line for a smaller environment.
+spyder=5.5.1
+# Spyder 5.5.1 needs pkg_resources, which newer versions of setuptools no longer include.
+setuptools=75.1.0
