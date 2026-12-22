@@ -963,3 +963,9 @@ def plot_basic_figure(data, axes, color_id, k):
     ax3.plot(X_,gg,color=plt.cm.viridis(color_id[k]))
     ax4.plot(X,muW,color=plt.cm.viridis(color_id[k]))
     ax5.plot(np.append(y-y[-1],y),np.append(u_transverse,u_transverse[-1::-1])/data.constants.daysYear,color=plt.cm.viridis(color_id[k]))
+
+    # save the figure; the same png is updated on every call
+    fig = ax1.figure
+    fig_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figures')
+    os.makedirs(fig_dir, exist_ok=True)
+    fig.savefig(os.path.join(fig_dir, f'basic_figure_{fig.number}.png'), dpi=300)

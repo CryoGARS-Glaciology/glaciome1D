@@ -53,7 +53,8 @@ start = time.time()
 
 data.diagnostic()
 plot_basic_figure(data, axes, color_id, 0)
-data.dt = 0.1
+# data.dt = 0.1 #default time step
+data.dt = 0.25*data.dx*data.L/np.max(data.U) # time step adopted from transient runs
 # data.steadystate()
 
 # j = 1
@@ -101,7 +102,7 @@ plot_basic_figure(data, axes, color_id, 0)
 grid = np.linspace(31,101,8)
 
 for j in np.arange(0,len(grid)):
-    data.refine_grid(int(grid[j]))
+    data.regrid(int(grid[j]))
     data.transient = 1
     k = 0
     while k<10:
